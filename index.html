@@ -720,6 +720,34 @@
     padding-left: 25px;
 }
 
+        .dine-in-btn {
+    background: #39231a;
+    color: white;
+    border: 2px solid #c19961;
+    padding: 18px;
+    font-weight: 700;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s ease;
+}
+
+.dine-in-btn:hover {
+    background: #c19961;
+    color: #39231a;
+    transform: translateY(-2px);
+}
+
+.dine-in-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 @keyframes fadeMenu {
     from {
         opacity: 0;
@@ -954,7 +982,10 @@
             <div class="drawer-total">
                 <span>total</span> <span id="drawerTotal">$0.00</span>
             </div>
-            <button class="wa-order-btn" id="whatsappOrderBtn"><i class="fab fa-whatsapp"></i> WhatsApp order</button>
+            <button class="wa-order-btn" id="whatsappOrderBtn"><i class="fab fa-whatsapp"></i> WhatsApp delivery order</button>
+            <button class="dine-in-btn" id="dineInOrderBtn">
+    <i class="fas fa-utensils"></i> Dine In
+</button>
             <button class="clear-cart-btn" id="clearCartBtn"><i class="fas fa-trash-alt"></i> clear cart</button>
         </div>
     </div>
@@ -1103,6 +1134,7 @@
             const drawerOverlay = document.getElementById('drawerOverlay');
             const clearCartBtn = document.getElementById('clearCartBtn');
             const whatsappBtn = document.getElementById('whatsappOrderBtn');
+            const dineInBtn = document.getElementById('dineInOrderBtn');
             function updateOrderButtonState() {
     if (!isWithinWorkingHours()) {
         whatsappBtn.disabled = true;
@@ -1483,6 +1515,60 @@ submitOrderBtn.addEventListener('click', () => {
 
     wishMoneyBox.classList.remove('show');
 
+});
+
+            // ===============================
+// DINE IN WHATSAPP ORDER
+// ===============================
+
+dineInBtn.addEventListener('click', () => {
+
+    const items = Object.values(cart);
+
+    // Check if cart is empty
+    if (!items.length) {
+        alert('Cart is empty');
+        return;
+    }
+
+    // Restaurant WhatsApp number
+    const restaurantPhone = '96103878053';
+
+    // Build Dine In WhatsApp message
+    let msg = '🍽️ *NEW DINE-IN ORDER - Chocolate Touch*%0A';
+
+    msg += `─────────────────%0A`;
+
+    msg += `🪑 *ORDER TYPE:* DINE IN%0A`;
+
+    msg += `─────────────────%0A%0A`;
+
+    msg += `*YOUR ORDER:*%0A`;
+
+    // Add items
+    items.forEach(i => {
+        msg += `• ${i.quantity}x ${i.name} - 💰$ ${(i.price * i.quantity).toFixed(2)}%0A`;
+    });
+
+    // Calculate total
+    const total = items.reduce(
+        (a, i) => a + i.price * i.quantity,
+        0
+    );
+
+    msg += `%0A*TOTAL: $ ${total.toFixed(2)}*%0A`;
+
+    msg += `─────────────────%0A`;
+
+    msg += `📍 Customer is currently in the restaurant.%0A`;
+
+    msg += `Please prepare the order.`;
+
+    // Open WhatsApp directly
+    window.open(
+        `https://api.whatsapp.com/send?phone=${restaurantPhone}&text=${msg}`,
+        '_blank'
+    );
 });
 
             // Close modal if clicking outside
