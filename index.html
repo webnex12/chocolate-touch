@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haven way · profile style menu</title>
-    <!-- Font Awesome 6 -->
+    <title>Haven Way · profile style menu</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Font: Inter (clean) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -25,7 +26,6 @@
             min-height: 100vh;
         }
 
-        /* main facebook-profile style container */
         .profile-menu {
             max-width: 950px;
             width: 100%;
@@ -35,14 +35,12 @@
             overflow: hidden;
         }
 
-        /* === COVER (like facebook profile) === */
         .cover-photo {
             background: url('image/touch.jpeg') center/cover no-repeat;
             height: 180px;
             position: relative;
         }
 
-        /* dark overlay for readability */
         .cover-photo::after {
             content: "";
             position: absolute;
@@ -50,7 +48,6 @@
             background: rgba(0,0,0,0.4);
         }
 
-        /* avatar row - overlapping cover */
         .profile-row {
             display: flex;
             align-items: flex-end;
@@ -98,7 +95,6 @@
             gap: 10px;
         }
 
-        /* location & phone as "friends" row (facebook style) */
         .contact-strip {
             background: #39231a;
             padding: 16px 30px;
@@ -117,26 +113,24 @@
             font-size: 1.2rem;
         }
 
-        /* Social media icons */
-.social-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
 
-.social-links a {
-    color: white;
-    font-size: 1.35rem;
-    width: auto;
-    text-decoration: none;
-    transition: 0.2s ease;
-}
+        .social-links a {
+            color: white;
+            font-size: 1.35rem;
+            width: auto;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
 
-.social-links a:hover {
-    transform: translateY(-2px) scale(1.1);
-}
+        .social-links a:hover {
+            transform: translateY(-2px) scale(1.1);
+        }
 
-        /* cart summary (like facebook actions) */
         .cart-summary {
             display: flex;
             justify-content: space-between;
@@ -165,23 +159,21 @@
             font-weight: 600;
         }
 
-        /* category tabs (like facebook story row) */
         .category-tabs {
             padding: 12px 20px;
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    border-bottom: 1px solid #dac5b1;
-    background: white;
-
-    /* smooth scrolling */
-    scroll-behavior: smooth;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid #dac5b1;
+            background: white;
+            scroll-behavior: smooth;
         }
+
         .category-tabs::-webkit-scrollbar {
-    display: none;
-}
+            display: none;
+        }
 
         .cat-tab {
             background: transparent;
@@ -192,7 +184,7 @@
             color: #5f503f;
             border-bottom: 4px solid transparent;
             cursor: pointer;
-            flex: 0 0 auto; /* prevents shrinking */
+            flex: 0 0 auto;
         }
 
         .cat-tab.active {
@@ -201,7 +193,6 @@
             font-weight: 700;
         }
 
-        /* menu grid – items divided by category (we show all, filter by tabs) */
         .menu-grid {
             padding: 30px;
             display: grid;
@@ -312,7 +303,6 @@
             cursor: default;
         }
 
-        /* fixed cart button (like a floating action) */
         .fixed-cart {
             position: fixed;
             bottom: 25px;
@@ -347,10 +337,12 @@
             color: black;
         }
 
-        /* cart drawer */
         .drawer-overlay {
             position: fixed;
-            top:0; left:0; width:100%; height:100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: #1f1a15b0;
             backdrop-filter: blur(4px);
             z-index: 200;
@@ -472,7 +464,6 @@
             cursor: pointer;
         }
 
-        /* CUSTOMER DETAILS MODAL */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -583,353 +574,379 @@
             box-shadow: 0 6px 12px #00000030;
             background: white;
         }
-        .drawer-total span{
+
+        .drawer-total span {
             color: white;
         }
+
         .category-title {
-    grid-column: 1 / -1;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #2b2b2b;
-    margin-top: 10px;
-    margin-bottom: 5px;
-    padding-left: 5px;
-    border-left: 5px solid #ce7c72;
-}
+            grid-column: 1 / -1;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            padding-left: 5px;
+            border-left: 5px solid #ce7c72;
+        }
 
-.category-group {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 25px;
-    margin-bottom: 20px;
-}
-.menu-footer {
-    width: 100%;
-    max-width: 950px;
-    background: #2b2b2b;
-    color: #f5e6d3;
-    text-align: center;
-    padding: 25px 15px;
-    margin-top: 30px;
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 -10px 20px #00000020;
-}
+        .category-group {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
 
-.footer-content h3 {
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-    font-weight: 600;
-}
-.footer-content h4 {
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-    font-weight: 600;
-}
-.footer-content h4 a{
-    color: red;
-}
+        .menu-footer {
+            width: 100%;
+            max-width: 950px;
+            background: #2b2b2b;
+            color: #f5e6d3;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 30px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 20px #00000020;
+        }
 
-.footer-content p {
-    font-size: 0.9rem;
-    opacity: 0.7;
-}
+        .footer-content h3,
+        .footer-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
 
-.cat-scroll-btn {
-    background: white;
-}
+        .footer-content h4 a {
+            color: red;
+        }
 
-/* icon style */
-.cat-scroll-btn i {
-    color: black;
-    font-size: 1.2rem;
-}
+        .footer-content p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
 
-/* hover effect */
-.cat-scroll-btn:hover {
-    background: black;
-    transform: translateY(-50%) scale(1.08);
-}
+        .cat-scroll-btn {
+            background: white;
+            cursor: pointer;
+        }
 
-.cat-scroll-btn:hover i {
-    color: red;
-}
+        .cat-scroll-btn i {
+            color: black;
+            font-size: 1.2rem;
+        }
 
-/* HAMBURGER MENU */
-.menu-toggle {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 20;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.18);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: 0.25s ease;
-}
+        .cat-scroll-btn:hover {
+            background: black;
+            transform: translateY(-50%) scale(1.08);
+        }
 
-.menu-toggle i {
-    color: white;
-    font-size: 1.3rem;
-}
+        .cat-scroll-btn:hover i {
+            color: red;
+        }
 
-.menu-toggle:hover {
-    transform: scale(1.08);
-    background: rgba(255,255,255,0.28);
-}
+        .menu-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
 
-.nav-menu {
-    position: absolute;
-    top: 85px;
-    right: 20px;
-    width: 220px;
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
-    display: none;
-    flex-direction: column;
-    z-index: 30;
-    animation: fadeMenu 0.25s ease;
-}
+        .menu-toggle i {
+            color: white;
+            font-size: 1.3rem;
+        }
 
-.nav-menu a {
-    padding: 16px 20px;
-    text-decoration: none;
-    color: #2b2b2b;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: 0.2s ease;
-}
+        .menu-toggle:hover {
+            transform: scale(1.08);
+            background: rgba(255,255,255,0.28);
+        }
 
-.nav-menu a i {
-    color: #849574;
-    font-size: 1rem;
-}
+        .nav-menu {
+            position: absolute;
+            top: 85px;
+            right: 20px;
+            width: 220px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+            display: none;
+            flex-direction: column;
+            z-index: 30;
+            animation: fadeMenu 0.25s ease;
+        }
 
-.nav-menu a:hover {
-    background: #f5f5f5;
-    padding-left: 25px;
-}
+        .nav-menu a {
+            padding: 16px 20px;
+            text-decoration: none;
+            color: #2b2b2b;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s ease;
+        }
+
+        .nav-menu a i {
+            color: #849574;
+            font-size: 1rem;
+        }
+
+        .nav-menu a:hover {
+            background: #f5f5f5;
+            padding-left: 25px;
+        }
 
         .dine-in-btn {
-    background: #39231a;
-    color: white;
-    border: 2px solid #c19961;
-    padding: 18px;
-    font-weight: 700;
-    border-radius: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: 0.2s ease;
-}
+            background: #39231a;
+            color: white;
+            border: 2px solid #c19961;
+            padding: 18px;
+            font-weight: 700;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s ease;
+        }
 
-.dine-in-btn:hover {
-    background: #c19961;
-    color: #39231a;
-    transform: translateY(-2px);
-}
+        .dine-in-btn:hover {
+            background: #c19961;
+            color: #39231a;
+            transform: translateY(-2px);
+        }
 
-.dine-in-btn:disabled {
-    opacity: 0.5;
-    cursor: default;
-}
+        .dine-in-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
 
-@keyframes fadeMenu {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        @keyframes fadeMenu {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-/* =========================
-   PAYMENT OPTIONS
-========================= */
+        .payment-options {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
 
-.payment-options {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-}
+        .payment-option {
+            flex: 1;
+            cursor: pointer;
+            margin: 0;
+        }
 
-.payment-option {
-    flex: 1;
-    cursor: pointer;
-    margin: 0;
-}
+        .payment-option input {
+            display: none;
+        }
 
-.payment-option input {
-    display: none;
-}
+        .payment-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 75px;
+            padding: 12px;
+            background: #faf7f3;
+            border: 2px solid #e3d9d1;
+            border-radius: 18px;
+            color: #4f3f34;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s ease;
+            text-align: center;
+        }
 
-.payment-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 75px;
-    padding: 12px;
-    background: #faf7f3;
-    border: 2px solid #e3d9d1;
-    border-radius: 18px;
-    color: #4f3f34;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: 0.2s ease;
-    text-align: center;
-}
+        .payment-card i {
+            font-size: 1.4rem;
+            color: #39231a;
+        }
 
-.payment-card i {
-    font-size: 1.4rem;
-    color: #39231a;
-}
+        .payment-option input:checked + .payment-card {
+            border-color: #39231a;
+            background: #f0e5dd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
 
-.payment-option input:checked + .payment-card {
-    border-color: #39231a;
-    background: #f0e5dd;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-}
+        .wish-money-box {
+            display: none;
+            background: #f8f3ee;
+            border: 2px solid #c19961;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
 
-/* =========================
-   WISH MONEY BOX
-========================= */
+        .wish-money-box.show {
+            display: block;
+        }
 
-.wish-money-box {
-    display: none;
-    background: #f8f3ee;
-    border: 2px solid #c19961;
-    border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 20px;
-}
+        .wish-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #39231a;
+            margin-bottom: 10px;
+        }
 
-.wish-money-box.show {
-    display: block;
-}
+        .wish-title i {
+            margin-right: 7px;
+        }
 
-.wish-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #39231a;
-    margin-bottom: 10px;
-}
+        .wish-money-box p {
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: #6b5b4e;
+        }
 
-.wish-title i {
-    margin-right: 7px;
-}
+        .wish-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            border-radius: 14px;
+            padding: 12px;
+            margin: 10px 0 12px;
+            font-size: 1.15rem;
+            color: #39231a;
+        }
 
-.wish-money-box p {
-    margin-bottom: 10px;
-    font-size: 0.85rem;
-    color: #6b5b4e;
-}
+        .wish-number i {
+            color: #39231a;
+        }
 
-.wish-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: white;
-    border-radius: 14px;
-    padding: 12px;
-    margin: 10px 0 12px;
-    font-size: 1.15rem;
-    color: #39231a;
-}
+        .wish-instruction {
+            margin-top: 8px;
+        }
 
-.wish-number i {
-    color: #39231a;
-}
+        #wishTransactionId {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e3d9d1;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            outline: none;
+        }
 
-.wish-instruction {
-    margin-top: 8px;
-}
+        #wishTransactionId:focus {
+            border-color: #39231a;
+        }
 
-#wishTransactionId {
-    width: 100%;
-    padding: 13px 16px;
-    border: 2px solid #e3d9d1;
-    border-radius: 50px;
-    font-size: 0.95rem;
-    outline: none;
-}
+        @media (max-width: 600px) {
+            .profile-row {
+                padding: 0 18px;
+            }
 
-#wishTransactionId:focus {
-    border-color: #39231a;
-}
+            .contact-strip {
+                padding: 16px 20px;
+                gap: 20px;
+            }
+
+            .menu-grid {
+                padding: 18px;
+                grid-template-columns: 1fr;
+            }
+
+            .category-group {
+                grid-template-columns: 1fr;
+            }
+
+            .fixed-cart {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .big-cart-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+
+            .drawer-panel {
+                padding: 24px 18px;
+            }
+
+            .modal-content {
+                padding: 24px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
     </style>
 </head>
+
 <body>
     <div class="profile-menu">
-        <!-- cover photo (facebook style) -->
+
         <div class="cover-photo">
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
 
-    <!-- Hamburger Menu -->
-    <div class="menu-toggle" onclick="toggleMenu()">
-        <i class="fas fa-bars"></i>
-    </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">
+                    <i class="fas fa-utensils"></i> Menu
+                </a>
+                <a href="location.html">
+                    <i class="fas fa-map-marker-alt"></i> Location
+                </a>
+            </div>
+        </div>
 
-    <!-- Dropdown Menu -->
-    <div class="nav-menu" id="navMenu">
-        <a href="index.html">
-            <i class="fas fa-utensils"></i> Menu
-        </a>
-
-        <a href="location.html">
-            <i class="fas fa-map-marker-alt"></i> Location
-        </a>
-    </div>
-
-</div>
-
-        <!-- profile row with avatar & name -->
         <div class="profile-row">
-            <img src="image/haven.png" class="avatar-img">
+            <img src="image/haven.png" class="avatar-img" alt="Chocolate Touch">
             <div class="profile-text">
-                <h3>Haven Way<!--<span style="color: #D94E1F;">Sushi</span> <span style="color: #2F9C95;">Poke</span> <span style="color: #D94E1F;">Burrito</span>--></h3>
+                <h3>Haven Way</h3>
                 <div class="sub"><i class="fas fa-utensils"></i> Crêperie</div>
             </div>
         </div>
 
-        <!-- location & phone (like facebook info) -->
         <div class="contact-strip">
-            <div style="width: 100%;"><i class="fas fa-map-pin"></i> Mazboud</div>
-            <div><i class="fas fa-phone-alt"></i> +961 03878053</div>
-            <!-- Social Media -->
-    <div class="social-links">
-        <a href="https://www.instagram.com/chocolate_touch_daraya?igsi=bGdsMzY3YnZ0am1t" target="_blank" aria-label="Instagram">
-            <i class="fab fa-instagram"></i>
-        </a>
+            <div style="width: 100%;">
+                <i class="fas fa-map-pin"></i> Mazboud
+            </div>
 
-        <a href="https://vm.tiktok.com/ZS9BmTxKbyVQm-2BQxu/" target="_blank" aria-label="TikTok">
-            <i class="fab fa-tiktok"></i>
-        </a>
+            <div>
+                <i class="fas fa-phone-alt"></i> +961 03878053
+            </div>
 
-        <a href="https://www.facebook.com/share/1C19HXS1wf/?mibextid=wwXIfr" target="_blank" aria-label="Facebook">
-            <i class="fab fa-facebook-f"></i>
-        </a>
-    </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/chocolate_touch_daraya?igsi=bGdsMzY3YnZ0am1t" target="_blank" rel="noopener" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://vm.tiktok.com/ZS9BmTxKbyVQm-2BQxu/" target="_blank" rel="noopener" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.facebook.com/YOUR_FACEBOOK" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
         </div>
 
-        <!-- cart summary strip (similar to facebook actions) -->
         <div class="cart-summary">
             <div class="cart-summary-left">
                 <i class="fas fa-basket-shopping"></i>
@@ -938,329 +955,425 @@
             <div id="cartCountPill" style="background:#39231a; color:white; padding:5px 18px; border-radius:60px; font-weight:600;">0</div>
         </div>
 
-        <!-- category tabs (exactly like facebook story tabs) -->
         <div style="display:flex; align-items:center; gap:10px; padding:10px 20px;">
-    <div class="cat-scroll-btn left" onclick="scrollCats(-200)">
-    <i class="fas fa-chevron-left"></i>
-</div>
-        <div class="category-tabs" id="categoryTabs"></div>
-        <div class="cat-scroll-btn right" onclick="scrollCats(200)">
-    <i class="fas fa-chevron-right"></i>
-</div>
-</div>
+            <div class="cat-scroll-btn left" onclick="scrollCats(-200)">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="category-tabs" id="categoryTabs"></div>
+            <div class="cat-scroll-btn right" onclick="scrollCats(200)">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
 
-        <!-- menu grid (items from sheet) -->
         <div class="menu-grid" id="menuGrid">
-            <div style="grid-column:1/-1; text-align:center; padding:40px;"><i class="fas fa-spinner fa-pulse"></i> loading menu ...</div>
+            <div style="grid-column:1/-1; text-align:center; padding:40px;">
+                <i class="fas fa-spinner fa-pulse"></i> Loading menu...
+            </div>
         </div>
     </div>
-    <footer class="menu-footer">
-    <div class="footer-content">
-        <h3>Chocolate touch</h3>
-        <h4>Powered by <a href="https://webnexlb.netlify.app/">webnex.lb</a></h4>
-        <p>© 2026 All Rights Reserved</p>
-    </div>
-</footer>
 
-    <!-- fixed cart button -->
+    <footer class="menu-footer">
+        <div class="footer-content">
+            <h3>Haven Way</h3>
+            <h4>Powered by <a href="https://webnexlb.netlify.app/">webnex.lb</a></h4>
+            <p>© 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+
     <div class="fixed-cart" id="openDrawerBtn">
         <div class="big-cart-btn">
-            <i class="fas fa-cart-shopping"></i> cart <span class="big-cart-count" id="bigCartCount">0</span>
+            <i class="fas fa-cart-shopping"></i> cart
+            <span class="big-cart-count" id="bigCartCount">0</span>
         </div>
     </div>
 
-    <!-- cart drawer -->
     <div class="drawer-overlay" id="drawerOverlay">
         <div class="drawer-panel">
             <div class="drawer-header">
                 <h2>your order</h2>
-                <button class="close-drawer" id="closeDrawerBtn"><i class="fas fa-times"></i></button>
+                <button class="close-drawer" id="closeDrawerBtn">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
+
             <ul class="drawer-items" id="drawerItemsList">
                 <li style="text-align:center; color:#7b6855;">cart is empty</li>
             </ul>
+
             <div class="drawer-total">
-                <span>total</span> <span id="drawerTotal">$0.00</span>
+                <span>total</span>
+                <span id="drawerTotal">$0.00</span>
             </div>
-            <button class="wa-order-btn" id="whatsappOrderBtn"><i class="fab fa-whatsapp"></i> WhatsApp delivery order</button>
+
+            <button class="wa-order-btn" id="whatsappOrderBtn">
+                <i class="fab fa-whatsapp"></i> WhatsApp delivery order
+            </button>
+
             <button class="dine-in-btn" id="dineInOrderBtn">
-    <i class="fas fa-utensils"></i> Dine In
-</button>
-            <button class="clear-cart-btn" id="clearCartBtn"><i class="fas fa-trash-alt"></i> clear cart</button>
+                <i class="fas fa-utensils"></i> Dine In
+            </button>
+
+            <button class="clear-cart-btn" id="clearCartBtn">
+                <i class="fas fa-trash-alt"></i> clear cart
+            </button>
         </div>
     </div>
 
-    <!-- CUSTOMER DETAILS MODAL -->
-<div class="modal-overlay" id="customerModal">
-    <div class="modal-content">
-        <h2>almost there! <span style="font-size: 1.5rem;">📋</span></h2>
-        <p>Please enter your details to complete the order</p>
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal-content">
+            <h2>almost there! <span style="font-size: 1.5rem;">📋</span></h2>
+            <p>Please enter your details to complete the order</p>
 
-        <div class="input-group">
-            <label>full name</label>
-            <input type="text" id="customerName" placeholder="name" autocomplete="off">
-        </div>
-
-        <div class="input-group">
-            <label>phone number</label>
-            <input type="tel" id="customerPhone" placeholder="phone number" autocomplete="off">
-        </div>
-
-        <div class="input-group">
-            <label>delivery address</label>
-            <input type="text" id="customerAddress" placeholder="address" autocomplete="off">
-        </div>
-
-        <!-- PAYMENT METHOD -->
-        <div class="input-group">
-            <label>payment method</label>
-
-            <div class="payment-options">
-
-                <label class="payment-option">
-                    <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
-                    <span class="payment-card">
-                        <i class="fas fa-money-bill-wave"></i>
-                        <span>Cash on Delivery</span>
-                    </span>
-                </label>
-
-                <label class="payment-option">
-                    <input type="radio" name="paymentMethod" value="Wish Money">
-                    <span class="payment-card">
-                        <i class="fas fa-mobile-screen-button"></i>
-                        <span>Wish Money</span>
-                    </span>
-                </label>
-
-            </div>
-        </div>
-
-        <!-- WISH MONEY INFORMATION -->
-        <div class="wish-money-box" id="wishMoneyBox">
-
-            <div class="wish-title">
-                <i class="fas fa-mobile-screen-button"></i>
-                Wish Money Payment
+            <div class="input-group">
+                <label for="customerName">full name</label>
+                <input type="text" id="customerName" placeholder="name" autocomplete="off">
             </div>
 
-            <p>
-                Please send the total amount to:
-            </p>
-
-            <div class="wish-number">
-                <i class="fas fa-phone"></i>
-                <strong>03 878 053</strong>
+            <div class="input-group">
+                <label for="customerPhone">phone number</label>
+                <input type="tel" id="customerPhone" placeholder="phone number" autocomplete="off">
             </div>
 
-            <p class="wish-instruction">
-                After completing the payment, enter your transaction ID below.
-            </p>
+            <div class="input-group">
+                <label for="customerAddress">delivery address</label>
+                <input type="text" id="customerAddress" placeholder="address" autocomplete="off">
+            </div>
 
-            <input
-                type="text"
-                id="wishTransactionId"
-                placeholder="Wish Money transaction ID"
-                autocomplete="off"
-            >
+            <div class="input-group">
+                <label>payment method</label>
+
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+                        <span class="payment-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Cash on Delivery</span>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Wish Money">
+                        <span class="payment-card">
+                            <i class="fas fa-mobile-screen-button"></i>
+                            <span>Wish Money</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="wish-money-box" id="wishMoneyBox">
+                <div class="wish-title">
+                    <i class="fas fa-mobile-screen-button"></i>
+                    Wish Money Payment
+                </div>
+
+                <p>Please send the total amount to:</p>
+
+                <div class="wish-number">
+                    <i class="fas fa-phone"></i>
+                    <strong>03 878 053</strong>
+                </div>
+
+                <p class="wish-instruction">
+                    After completing the payment, enter your transaction ID below.
+                </p>
+
+                <input
+                    type="text"
+                    id="wishTransactionId"
+                    placeholder="Wish Money transaction ID"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelModalBtn">cancel</button>
+                <button class="modal-btn submit" id="submitOrderBtn">
+                    <i class="fab fa-whatsapp"></i> send order
+                </button>
+            </div>
         </div>
-
-        <div class="modal-actions">
-            <button class="modal-btn cancel" id="cancelModalBtn">
-                cancel
-            </button>
-
-            <button class="modal-btn submit" id="submitOrderBtn">
-                <i class="fab fa-whatsapp"></i>
-                send order
-            </button>
-        </div>
-
     </div>
-</div>
 
     <script>
-        (function() {
-            /*function isWithinWorkingHours() {
-    const now = new Date();
-    const hour = now.getHours(); // 0–23
+        (function () {
+            // ==========================================
+            // CONFIGURATION
+            // ==========================================
 
-    return hour >= 14 && hour < 20; // 2 PM → 11 PM
-}*/
-        /*function parseCSV(text) {
-    const rows = [];
-    let current = '';
-    let insideQuotes = false;
-    let row = [];
-
-    for (let char of text) {
-        if (char === '"') {
-            insideQuotes = !insideQuotes;
-        } else if (char === ',' && !insideQuotes) {
-            row.push(current);
-            current = '';
-        } else if (char === '\n' && !insideQuotes) {
-            row.push(current);
-            rows.push(row);
-            row = [];
-            current = '';
-        } else {
-            current += char;
-        }
-    }
-    row.push(current);
-    rows.push(row);
-    return rows;
-}*/
-            // ---------- CONFIG ----------
-            // REPLACE WITH YOUR GOOGLE SHEET PUBLISHED CSV URL
-            const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQo8gb-N85RIYyB3jE1BSCK-PSP4WyMt8dfh6_wRUW4pcETn7nVkQ3uLNrWubdAh5AThPJZPp3FAJh2/pub?output=csv';
-            // Expected columns: Categorie,Item Name,Description,Price,Available,Image URL
+            const API_URL = 'https://webnex-menu-api.webnex.workers.dev/api/menu';
+            const RESTAURANT_PHONE = '96103878053';
 
             let allItems = [];
             let cart = {};
+            let activeCategory = 'All';
 
-            // DOM elements
+            // ==========================================
+            // DOM ELEMENTS
+            // ==========================================
+
             const menuGrid = document.getElementById('menuGrid');
             const categoryTabs = document.getElementById('categoryTabs');
+
             const cartCounter = document.getElementById('cartCounter');
             const cartTotalMini = document.getElementById('cartTotalMini');
             const cartCountPill = document.getElementById('cartCountPill');
             const bigCartCount = document.getElementById('bigCartCount');
+
             const drawerItemsList = document.getElementById('drawerItemsList');
             const drawerTotal = document.getElementById('drawerTotal');
+
             const openDrawerBtn = document.getElementById('openDrawerBtn');
             const closeDrawerBtn = document.getElementById('closeDrawerBtn');
             const drawerOverlay = document.getElementById('drawerOverlay');
             const clearCartBtn = document.getElementById('clearCartBtn');
+
             const whatsappBtn = document.getElementById('whatsappOrderBtn');
             const dineInBtn = document.getElementById('dineInOrderBtn');
-            function updateOrderButtonState() {
-    if (!isWithinWorkingHours()) {
-        whatsappBtn.disabled = true;
-        whatsappBtn.style.opacity = "0.5";
-        whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i> We are currently closed. Orders are accepted from 2 PM to 11 PM';
-    } else {
-        whatsappBtn.disabled = false;
-        whatsappBtn.style.opacity = "1";
-        whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i> WhatsApp order';
-    }
-}
-            
-            // Modal elements
+
             const customerModal = document.getElementById('customerModal');
             const cancelModalBtn = document.getElementById('cancelModalBtn');
             const submitOrderBtn = document.getElementById('submitOrderBtn');
+
             const customerName = document.getElementById('customerName');
             const customerPhone = document.getElementById('customerPhone');
             const customerAddress = document.getElementById('customerAddress');
+
             const wishMoneyBox = document.getElementById('wishMoneyBox');
-const wishTransactionId = document.getElementById('wishTransactionId');
-const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+            const wishTransactionId = document.getElementById('wishTransactionId');
 
-// Show/hide Wish Money section
-paymentMethods.forEach(method => {
-    method.addEventListener('change', function() {
+            const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
 
-        if (this.value === 'Wish Money') {
-            wishMoneyBox.classList.add('show');
-        } else {
-            wishMoneyBox.classList.remove('show');
-            wishTransactionId.value = '';
-        }
+            // ==========================================
+            // WORKING HOURS
+            // Orders accepted from 2 PM to 11 PM
+            // ==========================================
 
-    });
-});
+            /*function isWithinWorkingHours() {
+                const now = new Date();
+                const hour = now.getHours();
 
-            let activeCategory = 'All';
+                return hour >= 14 && hour < 23;
+            }*/
 
-            // ---------- fetch from google sheet ----------
-            async function loadFromSheet() {
+            /*function updateOrderButtonState() {
+                if (!isWithinWorkingHours()) {
+                    whatsappBtn.disabled = true;
+                    whatsappBtn.style.opacity = '0.5';
+                    whatsappBtn.innerHTML =
+                        '<i class="fab fa-whatsapp"></i> We are currently closed. Orders are accepted from 2 PM to 11 PM';
+                } else {
+                    whatsappBtn.disabled = false;
+                    whatsappBtn.style.opacity = '1';
+                    whatsappBtn.innerHTML =
+                        '<i class="fab fa-whatsapp"></i> WhatsApp delivery order';
+                }
+            }*/
+
+            // ==========================================
+            // HELPERS
+            // ==========================================
+
+            function escapeHTML(value) {
+                return String(value ?? '').replace(/[&<>"']/g, function (character) {
+                    const entities = {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#039;'
+                    };
+
+                    return entities[character];
+                });
+            }
+
+            function isAvailable(value) {
+                return value === true ||
+                    value === 1 ||
+                    value === '1' ||
+                    String(value).toLowerCase() === 'true';
+            }
+
+            function getSafeImageURL(value) {
+                if (!value) return '';
+
                 try {
-                    const resp = await fetch(SHEET_CSV_URL);
-                    const csv = await resp.text();
-                    const rows = csv.split('\n').map(r => r.split(',').map(cell => cell.trim()));
-                    if (rows.length < 2) throw new Error('insufficient rows');
-                    rows.shift(); // remove header
+                    const url = new URL(value, window.location.href);
 
-                    allItems = rows.map((row, idx) => ({
-                        id: `item-${idx}-${Date.now()}`,
-                        category: row[0] || 'Uncategorized',
-                        name: row[1] || 'Dish',
-                        description: row[2] || '',
-                        price: parseFloat(row[3]) || 0,
-                        available: row[4]?.toLowerCase() === 'true' || row[4] === 'TRUE' || row[4] === '1' ? true : false,
-                        imageUrl: row[5] || ''
-                    })).filter(item => item.name !== 'Dish' || item.description);
-
-                    if (allItems.length === 0) allItems = getSampleItems();
-                } catch (e) {
-                    console.warn('Sheet load failed, using sample items (still from sheet concept)');
-                    allItems = getSampleItems();
+                    if (url.protocol === 'http:' || url.protocol === 'https:') {
+                        return url.href;
+                    }
+                } catch (error) {
+                    console.warn('Invalid menu image URL:', value);
                 }
 
-                renderCategories();
-                filterAndRenderItems(activeCategory);
-                updateCartUI();
+                return '';
             }
 
-            function getSampleItems() {
-                return [
-                    { id: 's1', category: 'Beverages', name: 'Cappuccino', description: 'Rich espresso blended with steamed milk and frothy foam.', price: 4.0, available: true, imageUrl: '' },
-                    { id: 's2', category: 'Beverages', name: 'Fresh Juice', description: 'Refreshing and natural fruit juice selection.', price: 3.0, available: true, imageUrl: '' },
-                    { id: 's3', category: 'Beverages', name: 'Latte', description: 'Smooth espresso combined with steamed milk.', price: 4.0, available: true, imageUrl: '' },
-                    { id: 's4', category: 'Starters', name: 'Bruschetta', description: 'Toasted bread with tomatoes, basil, balsamic.', price: 6.5, available: true, imageUrl: '' },
-                    { id: 's5', category: 'Starters', name: 'Falafel', description: '6 pieces, tahini sauce, salad', price: 8.0, available: false, imageUrl: '' },
-                ];
-            }
-            window.scrollCats = function(amount) {
-    const container = document.getElementById('categoryTabs');
-    container.scrollBy({
-        left: amount,
-        behavior: "smooth"
-    });
-};
+            // ==========================================
+            // CATEGORY ICONS
+            // ==========================================
 
-            function formatLBP(price) {
-                return Math.round(price).toLocaleString('en-US');
-            }
             const categoryIcons = {
-    "BURGERS": "🍔",
-    "PIZZA": "🍕",
-    "Pasta": "🍝",
-    "PASTA": "🍝",
-    "DRINKS": "🥤",
-    "FRESH JUICES": "🥤",
-    "Tea": "☕",
-    "Cold Drinks": "🧊",
-    "MILKSHAKES": "🥛",
-    "SMOOTHIES": "🍹",
-    "JUICE": "🧃",
-    "SALADS": "🥗",
-    "SANDWICHES": "🥪",
-    "URA MAKI(SHRIMP) 4 PCS": "🍣",
-    "URA MAKI(SALMON) 4 PCS": "🍣",
-    "APPETIZERS": "🍟",
-    "URA MAKI(CRAB) 4 PCS": "🍣",
-    "PLATTERS": "🍽️",
-    "KIDS MEAL": "🧒",
-    "SHISHA": "💨",
-    "ITALIAN ICE CREAM": "🍨",
-    "Desserts": "🧁",
-    "MINI PANCAKES": "🥞",
-    "WAFFLES": "🧇",
-    "CRISPY MAKI 4 PCS": "🍣",
-    "Default": "🍴"
-};
+                "BURGERS": "🍔",
+                "PIZZA": "🍕",
+                "Pasta": "🍝",
+                "PASTA": "🍝",
+                "DRINKS": "🥤",
+                "FRESH JUICES": "🥤",
+                "Tea": "☕",
+                "Cold Drinks": "🧊",
+                "MILKSHAKES": "🥛",
+                "SMOOTHIES": "🍹",
+                "JUICE": "🧃",
+                "SALADS": "🥗",
+                "SANDWICHES": "🥪",
+                "URA MAKI(SHRIMP) 4 PCS": "🍣",
+                "URA MAKI(SALMON) 4 PCS": "🍣",
+                "APPETIZERS": "🍟",
+                "URA MAKI(CRAB) 4 PCS": "🍣",
+                "PLATTERS": "🍽️",
+                "KIDS MEAL": "🧒",
+                "SHISHA": "💨",
+                "ITALIAN ICE CREAM": "🍨",
+                "Desserts": "🧁",
+                "MINI PANCAKES": "🥞",
+                "WAFFLES": "🧇",
+                "CRISPY MAKI 4 PCS": "🍣",
+                "Default": "🍴"
+            };
+
+            // ==========================================
+            // LOAD MENU FROM CLOUDFLARE D1 API
+            // ==========================================
+
+            async function loadMenuFromAPI() {
+                menuGrid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:40px;">
+                        <i class="fas fa-spinner fa-pulse"></i> Loading menu...
+                    </div>
+                `;
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('API request failed: HTTP ' + response.status);
+                    }
+
+                    const data = await response.json();
+
+                    if (!data || !Array.isArray(data.items)) {
+                        throw new Error('The API response does not contain a valid items array.');
+                    }
+
+                    // Create a category lookup using the categories returned by the API.
+                    const categoryLookup = {};
+
+                    if (Array.isArray(data.categories)) {
+                        data.categories.forEach(category => {
+                            categoryLookup[String(category.id)] = category.name;
+                        });
+                    }
+
+                    allItems = data.items.map(item => {
+                        const categoryName =
+                            item.category ||
+                            categoryLookup[String(item.category_id)] ||
+                            'Uncategorized';
+
+                        return {
+                            id: String(item.id),
+                            category: String(categoryName),
+                            name: String(item.name || 'Unnamed item'),
+                            description: String(item.description || ''),
+                            price: Number(item.price) || 0,
+                            available: isAvailable(item.available),
+                            imageUrl: getSafeImageURL(item.image_url)
+                        };
+                    });
+
+                    if (allItems.length === 0) {
+                        categoryTabs.innerHTML = '';
+
+                        menuGrid.innerHTML = `
+                            <div style="grid-column:1/-1;text-align:center;padding:40px;">
+                                No menu items found.
+                            </div>
+                        `;
+
+                        updateCartUI();
+                        return;
+                    }
+
+                    renderCategories();
+                    filterAndRenderItems(activeCategory);
+                    updateCartUI();
+
+                } catch (error) {
+                    console.error('Menu loading error:', error);
+
+                    categoryTabs.innerHTML = '';
+
+                    menuGrid.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:40px;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p style="margin-top:10px;">Unable to load the menu.</p>
+                            <p style="font-size:0.85rem;margin-top:8px;">
+                                Please check your connection and try again.
+                            </p>
+                            <button id="retryMenuBtn"
+                                style="margin-top:15px;padding:10px 20px;cursor:pointer;">
+                                Retry
+                            </button>
+                        </div>
+                    `;
+
+                    document.getElementById('retryMenuBtn')
+                        .addEventListener('click', loadMenuFromAPI);
+                }
+            }
+
+            // ==========================================
+            // CATEGORY NAVIGATION
+            // ==========================================
+
+            window.scrollCats = function (amount) {
+                categoryTabs.scrollBy({
+                    left: amount,
+                    behavior: 'smooth'
+                });
+            };
 
             function renderCategories() {
-                const categories = ['All', ...new Set(allItems.map(i => i.category))];
-                categoryTabs.innerHTML = categories.map(cat =>
-                    `<button class="cat-tab ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${categoryIcons[cat] || categoryIcons["Default"]} ${cat}</button>`
-                ).join('');
-                document.querySelectorAll('.cat-tab').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        activeCategory = e.target.dataset.cat;
+                const categories = [
+                    'All',
+                    ...new Set(allItems.map(item => item.category))
+                ];
+
+                categoryTabs.innerHTML = categories.map(category => {
+                    const safeCategory = escapeHTML(category);
+                    const icon = categoryIcons[category] || categoryIcons.Default;
+
+                    return `
+                        <button
+                            class="cat-tab ${activeCategory === category ? 'active' : ''}"
+                            data-cat="${safeCategory}">
+                            ${icon} ${safeCategory}
+                        </button>
+                    `;
+                }).join('');
+
+                categoryTabs.querySelectorAll('.cat-tab').forEach(button => {
+                    button.addEventListener('click', event => {
+                        activeCategory = event.currentTarget.dataset.cat;
+
                         renderCategories();
                         filterAndRenderItems(activeCategory);
                     });
@@ -1268,81 +1381,135 @@ paymentMethods.forEach(method => {
             }
 
             function filterAndRenderItems(category) {
-                let filtered = allItems;
-                if (category !== 'All') filtered = allItems.filter(i => i.category === category);
-                renderGrid(filtered);
+                let filteredItems = allItems;
+
+                if (category !== 'All') {
+                    filteredItems = allItems.filter(item => item.category === category);
+                }
+
+                renderGrid(filteredItems);
             }
 
+            // ==========================================
+            // DISPLAY MENU ITEMS
+            // ==========================================
+
             function renderGrid(items) {
-    if (!items.length) {
-        menuGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px;">no items in this category</div>';
-        return;
-    }
-
-    // group by category
-    const grouped = {};
-    items.forEach(item => {
-        if (!grouped[item.category]) grouped[item.category] = [];
-        grouped[item.category].push(item);
-    });
-
-    let html = '';
-
-    Object.keys(grouped).forEach(category => {
-        html += `
-            <div class="category-title">${category}</div>
-            <div class="category-group">
-                ${grouped[category].map(item => {
-                    const imgStyle = item.imageUrl ? `background-image: url('${item.imageUrl}');` : 'background-color: #e1d2c7;';
-                    const price = item.price.toFixed(2) ;
-                    const availClass = item.available ? '' : 'out';
-
-                    return `
-                        <div class="menu-card">
-                            <div class="card-img" style="${imgStyle}">
-                                <span class="price-badge">$${price}</span>
-                            </div>
-                            <div class="card-content">
-                                <div class="card-title">${item.name}</div>
-                                <div class="card-desc">${item.description}</div>
-                                <div class="card-footer">
-                                    <span class="avail-badge ${availClass}">
-                                        ${item.available ? 'in stock' : 'sold out'}
-                                    </span>
-                                    <button class="add-to-cart-btn" data-id="${item.id}" ${!item.available ? 'disabled' : ''}>
-                                        <i class="fas fa-cart-plus"></i> Add
-                                    </button>
-                                </div>
-                            </div>
+                if (!items.length) {
+                    menuGrid.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:40px;">
+                            No items in this category.
                         </div>
                     `;
-                }).join('')}
-            </div>
-        `;
-    });
+                    return;
+                }
 
-    menuGrid.innerHTML = html;
+                const grouped = {};
 
-    // rebind buttons
-    document.querySelectorAll('.add-to-cart-btn:not(:disabled)').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const id = e.currentTarget.dataset.id;
-            addToCart(id);
-        });
-    });
-}
+                items.forEach(item => {
+                    if (!grouped[item.category]) {
+                        grouped[item.category] = [];
+                    }
+
+                    grouped[item.category].push(item);
+                });
+
+                let html = '';
+
+                Object.keys(grouped).forEach(category => {
+                    html += `
+                        <div class="category-title">${escapeHTML(category)}</div>
+                        <div class="category-group">
+                            ${grouped[category].map(item => {
+                                const imageStyle = item.imageUrl
+                                    ? `background-image:url('${escapeHTML(item.imageUrl)}');`
+                                    : 'background-color:#e1d2c7;';
+
+                                const price = item.price.toFixed(2);
+                                const availabilityClass = item.available ? '' : 'out';
+
+                                return `
+                                    <div class="menu-card">
+                                        <div class="card-img" style="${imageStyle}">
+                                            <span class="price-badge">$${price}</span>
+                                        </div>
+
+                                        <div class="card-content">
+                                            <div class="card-title">
+                                                ${escapeHTML(item.name)}
+                                            </div>
+
+                                            <div class="card-desc">
+                                                ${escapeHTML(item.description)}
+                                            </div>
+
+                                            <div class="card-footer">
+                                                <span class="avail-badge ${availabilityClass}">
+                                                    ${item.available ? 'in stock' : 'sold out'}
+                                                </span>
+
+                                                <button
+                                                    class="add-to-cart-btn"
+                                                    data-id="${escapeHTML(item.id)}"
+                                                    ${!item.available ? 'disabled' : ''}>
+                                                    <i class="fas fa-cart-plus"></i> Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                });
+
+                menuGrid.innerHTML = html;
+
+                menuGrid.querySelectorAll('.add-to-cart-btn:not(:disabled)')
+                    .forEach(button => {
+                        button.addEventListener('click', event => {
+                            const id = event.currentTarget.dataset.id;
+                            addToCart(id);
+                        });
+                    });
+            }
+
+            // ==========================================
+            // CART FUNCTIONS
+            // ==========================================
 
             function addToCart(id) {
-                const item = allItems.find(i => i.id === id);
+                const item = allItems.find(menuItem => menuItem.id === id);
+
                 if (!item || !item.available) return;
-                if (cart[id]) cart[id].quantity += 1;
-                else cart[id] = { id: item.id, name: item.name, price: item.price, quantity: 1, desc: item.description };
+
+                if (cart[id]) {
+                    cart[id].quantity += 1;
+                } else {
+                    cart[id] = {
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        quantity: 1,
+                        desc: item.description
+                    };
+                }
+
                 updateCartUI();
             }
 
             function updateCartUI() {
-                const totalQty = Object.values(cart).reduce((acc, i) => acc + i.quantity, 0);
-                const totalPrice = Object.values(cart).reduce((acc, i) => acc + (i.price * i.quantity), 0);
+                const cartItems = Object.values(cart);
+
+                const totalQty = cartItems.reduce(
+                    (total, item) => total + item.quantity,
+                    0
+                );
+
+                const totalPrice = cartItems.reduce(
+                    (total, item) => total + (item.price * item.quantity),
+                    0
+                );
 
                 cartCounter.textContent = totalQty;
                 cartTotalMini.textContent = totalPrice.toFixed(2);
@@ -1351,269 +1518,302 @@ paymentMethods.forEach(method => {
                 drawerTotal.textContent = `$ ${totalPrice.toFixed(2)}`;
 
                 if (totalQty === 0) {
-                    drawerItemsList.innerHTML = '<li style="text-align:center; color:#7b6855;">cart is empty</li>';
-                } else {
-                    drawerItemsList.innerHTML = Object.values(cart).map(item => `
-                        <li class="cart-row">
-                            <div class="cart-row-info">
-                                <h4>${item.name}</h4>
-                                <p>$ ${item.price.toFixed(2)}</p>
-                            </div>
-                            <div class="cart-row-actions">
-                                <button class="dec-qty" data-id="${item.id}">−</button>
-                                <span style="font-weight:700;">${item.quantity}</span>
-                                <button class="inc-qty" data-id="${item.id}">+</button>
-                                <button class="trash-btn" data-id="${item.id}"><i class="fas fa-trash"></i></button>
-                            </div>
+                    drawerItemsList.innerHTML = `
+                        <li style="text-align:center;color:#7b6855;">
+                            cart is empty
                         </li>
-                    `).join('');
+                    `;
+                    return;
+                }
 
-                    document.querySelectorAll('.inc-qty').forEach(b => b.addEventListener('click', e => {
-                        const id = e.target.dataset.id;
-                        if (cart[id]) { cart[id].quantity += 1; updateCartUI(); }
-                    }));
-                    document.querySelectorAll('.dec-qty').forEach(b => b.addEventListener('click', e => {
-                        const id = e.target.dataset.id;
+                drawerItemsList.innerHTML = cartItems.map(item => `
+                    <li class="cart-row">
+                        <div class="cart-row-info">
+                            <h4>${escapeHTML(item.name)}</h4>
+                            <p>$ ${item.price.toFixed(2)}</p>
+                        </div>
+
+                        <div class="cart-row-actions">
+                            <button class="dec-qty" data-id="${escapeHTML(item.id)}">−</button>
+                            <span style="font-weight:700;">${item.quantity}</span>
+                            <button class="inc-qty" data-id="${escapeHTML(item.id)}">+</button>
+                            <button class="trash-btn" data-id="${escapeHTML(item.id)}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </li>
+                `).join('');
+
+                drawerItemsList.querySelectorAll('.inc-qty').forEach(button => {
+                    button.addEventListener('click', event => {
+                        const id = event.currentTarget.dataset.id;
+
                         if (cart[id]) {
-                            if (cart[id].quantity <= 1) delete cart[id];
-                            else cart[id].quantity -= 1;
+                            cart[id].quantity += 1;
                             updateCartUI();
                         }
-                    }));
-                    document.querySelectorAll('.trash-btn').forEach(b => b.addEventListener('click', e => {
-                        const id = e.target.dataset.id;
+                    });
+                });
+
+                drawerItemsList.querySelectorAll('.dec-qty').forEach(button => {
+                    button.addEventListener('click', event => {
+                        const id = event.currentTarget.dataset.id;
+
+                        if (cart[id]) {
+                            if (cart[id].quantity <= 1) {
+                                delete cart[id];
+                            } else {
+                                cart[id].quantity -= 1;
+                            }
+
+                            updateCartUI();
+                        }
+                    });
+                });
+
+                drawerItemsList.querySelectorAll('.trash-btn').forEach(button => {
+                    button.addEventListener('click', event => {
+                        const id = event.currentTarget.dataset.id;
+
                         delete cart[id];
                         updateCartUI();
-                    }));
-                }
+                    });
+                });
             }
 
-            // drawer controls
-            openDrawerBtn.addEventListener('click', () => { drawerOverlay.style.display = 'flex'; });
-            closeDrawerBtn.addEventListener('click', () => { drawerOverlay.style.display = 'none'; });
-            drawerOverlay.addEventListener('click', (e) => { if (e.target === drawerOverlay) drawerOverlay.style.display = 'none'; });
+            // ==========================================
+            // CART DRAWER CONTROLS
+            // ==========================================
 
-            clearCartBtn.addEventListener('click', () => { cart = {}; updateCartUI(); });
+            openDrawerBtn.addEventListener('click', () => {
+                drawerOverlay.style.display = 'flex';
+            });
 
-            // WHATSAPP ORDER WITH CUSTOMER DETAILS MODAL
+            closeDrawerBtn.addEventListener('click', () => {
+                drawerOverlay.style.display = 'none';
+            });
+
+            drawerOverlay.addEventListener('click', event => {
+                if (event.target === drawerOverlay) {
+                    drawerOverlay.style.display = 'none';
+                }
+            });
+
+            clearCartBtn.addEventListener('click', () => {
+                cart = {};
+                updateCartUI();
+            });
+
+            // ==========================================
+            // PAYMENT METHOD CONTROLS
+            // ==========================================
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', function () {
+                    if (this.value === 'Wish Money') {
+                        wishMoneyBox.classList.add('show');
+                    } else {
+                        wishMoneyBox.classList.remove('show');
+                        wishTransactionId.value = '';
+                    }
+                });
+            });
+
+            // ==========================================
+            // DELIVERY ORDER - OPEN CUSTOMER MODAL
+            // ==========================================
+
             whatsappBtn.addEventListener('click', () => {
                 const items = Object.values(cart);
-                if (!items.length) { 
-                    alert('cart empty'); 
-                    return; 
+
+                if (!items.length) {
+                    alert('Cart is empty');
+                    return;
                 }
-                // Open customer details modal
+
+                /*if (!isWithinWorkingHours()) {
+                    alert('We are currently closed. Orders are accepted from 2 PM to 11 PM.');
+                    return;
+                }*/
+
                 customerModal.style.display = 'flex';
             });
 
-            // Cancel modal
-            cancelModalBtn.addEventListener('click', () => {
+            // ==========================================
+            // CLOSE / RESET CUSTOMER MODAL
+            // ==========================================
+
+            function resetCustomerModal() {
                 customerModal.style.display = 'none';
-                // Clear input fields
+
                 customerName.value = '';
                 customerPhone.value = '';
                 customerAddress.value = '';
+                wishTransactionId.value = '';
+
+                document.querySelector(
+                    'input[name="paymentMethod"][value="Cash on Delivery"]'
+                ).checked = true;
+
+                wishMoneyBox.classList.remove('show');
+            }
+
+            cancelModalBtn.addEventListener('click', resetCustomerModal);
+
+            customerModal.addEventListener('click', event => {
+                if (event.target === customerModal) {
+                    resetCustomerModal();
+                }
             });
 
-            // Submit order with customer details
-            // Submit order with customer details + payment method
-submitOrderBtn.addEventListener('click', () => {
+            // ==========================================
+            // SUBMIT DELIVERY ORDER TO WHATSAPP
+            // ==========================================
 
-    const name = customerName.value.trim();
-    const phone = customerPhone.value.trim();
-    const address = customerAddress.value.trim();
+            submitOrderBtn.addEventListener('click', () => {
+                const name = customerName.value.trim();
+                const phone = customerPhone.value.trim();
+                const address = customerAddress.value.trim();
 
-    // Get selected payment method
-    const selectedPayment = document.querySelector(
-        'input[name="paymentMethod"]:checked'
-    );
+                const selectedPayment = document.querySelector(
+                    'input[name="paymentMethod"]:checked'
+                );
 
-    const paymentMethod = selectedPayment
-        ? selectedPayment.value
-        : 'Cash on Delivery';
+                const paymentMethod = selectedPayment
+                    ? selectedPayment.value
+                    : 'Cash on Delivery';
 
-    // Get Wish Money transaction ID
-    const transactionId = wishTransactionId.value.trim();
+                const transactionId = wishTransactionId.value.trim();
 
-    // Validate customer information
-    if (!name || !phone || !address) {
-        alert('Please fill in all fields');
-        return;
-    }
+                if (!name || !phone || !address) {
+                    alert('Please fill in all fields');
+                    return;
+                }
 
-    // Validate Wish Money payment
-    if (paymentMethod === 'Wish Money' && !transactionId) {
-        alert('Please enter your Wish Money transaction ID');
-        wishTransactionId.focus();
-        return;
-    }
+                if (paymentMethod === 'Wish Money' && !transactionId) {
+                    alert('Please enter your Wish Money transaction ID');
+                    wishTransactionId.focus();
+                    return;
+                }
 
-    const items = Object.values(cart);
+                const items = Object.values(cart);
 
-    if (!items.length) {
-        alert('cart empty');
-        customerModal.style.display = 'none';
-        return;
-    }
+                if (!items.length) {
+                    alert('Cart is empty');
+                    resetCustomerModal();
+                    return;
+                }
 
-    // Restaurant WhatsApp number
-    const restaurantPhone = '96103878053';
+                let message = '🍽️ *NEW ORDER - Haven Way*\n';
+                message += '─────────────────\n';
 
-    // Build WhatsApp message
-    let msg = '🍽️ *NEW ORDER - Haven Way*%0A';
-    msg += `─────────────────%0A`;
+                message += `👤 *Name:* ${name}\n`;
+                message += `📞 *Phone:* ${phone}\n`;
+                message += `📍 *Address:* ${address}\n`;
 
-    msg += `👤 *Name:* ${name}%0A`;
-    msg += `📞 *Phone:* ${phone}%0A`;
-    msg += `📍 *Address:* ${address}%0A`;
+                message += '─────────────────\n';
+                message += `💳 *PAYMENT METHOD:* ${paymentMethod}\n`;
 
-    msg += `─────────────────%0A`;
-    msg += `💳 *PAYMENT METHOD:* ${paymentMethod}%0A`;
+                if (paymentMethod === 'Wish Money') {
+                    message += '📱 *Wish Money:* 03 878 053\n';
+                    message += `🔢 *Transaction ID:* ${transactionId}\n`;
+                }
 
-    // Add Wish Money information
-    if (paymentMethod === 'Wish Money') {
-        msg += `📱 *Wish Money:* 03 878 053%0A`;
-        msg += `🔢 *Transaction ID:* ${transactionId}%0A`;
-    }
+                message += '─────────────────\n\n';
+                message += '*YOUR ORDER:*\n';
 
-    msg += `─────────────────%0A%0A`;
+                items.forEach(item => {
+                    message += `• ${item.quantity}x ${item.name} - $ ${(item.price * item.quantity).toFixed(2)}\n`;
+                });
 
-    msg += `*YOUR ORDER:*%0A`;
+                const total = items.reduce(
+                    (sum, item) => sum + item.price * item.quantity,
+                    0
+                );
 
-    items.forEach(i => {
-        msg += `• ${i.quantity}x ${i.name} - 💰$ ${(i.price * i.quantity).toFixed(2)}%0A`;
-    });
+                message += `\n*TOTAL: $ ${total.toFixed(2)}*\n`;
+                message += '─────────────────\n';
+                message += "Thank you! We'll check your order.";
 
-    const total = items.reduce(
-        (a, i) => a + i.price * i.quantity,
-        0
-    );
+                const whatsappURL =
+                    `https://api.whatsapp.com/send?phone=${RESTAURANT_PHONE}&text=${encodeURIComponent(message)}`;
 
-    msg += `%0A*TOTAL: $ ${total.toFixed(2)}*%0A`;
-    msg += `─────────────────%0A`;
-    msg += `Thank you! We'll check your order.`;
+                window.open(whatsappURL, '_blank', 'noopener');
 
-    // Open WhatsApp
-    window.open(
-        `https://api.whatsapp.com/send?phone=${restaurantPhone}&text=${msg}`,
-        '_blank'
-    );
+                resetCustomerModal();
+            });
 
-    // Close modal
-    customerModal.style.display = 'none';
+            // ==========================================
+            // DINE IN ORDER
+            // ==========================================
 
-    // Clear fields
-    customerName.value = '';
-    customerPhone.value = '';
-    customerAddress.value = '';
-    wishTransactionId.value = '';
+            dineInBtn.addEventListener('click', () => {
+                const items = Object.values(cart);
 
-    // Reset payment to Cash
-    document.querySelector(
-        'input[name="paymentMethod"][value="Cash on Delivery"]'
-    ).checked = true;
+                if (!items.length) {
+                    alert('Cart is empty');
+                    return;
+                }
 
-    wishMoneyBox.classList.remove('show');
+                let message = '🍽️ *NEW DINE-IN ORDER - Haven Way*\n';
+                message += '─────────────────\n';
+                message += '🪑 *ORDER TYPE:* DINE IN\n';
+                message += '─────────────────\n\n';
+                message += '*YOUR ORDER:*\n';
 
-});
+                items.forEach(item => {
+                    message += `• ${item.quantity}x ${item.name} - $ ${(item.price * item.quantity).toFixed(2)}\n`;
+                });
 
-            // ===============================
-// DINE IN WHATSAPP ORDER
-// ===============================
+                const total = items.reduce(
+                    (sum, item) => sum + item.price * item.quantity,
+                    0
+                );
 
-dineInBtn.addEventListener('click', () => {
+                message += `\n*TOTAL: $ ${total.toFixed(2)}*\n`;
+                message += '─────────────────\n';
+                message += '📍 Customer is currently in the restaurant.\n';
+                message += 'Please prepare the order.';
 
-    const items = Object.values(cart);
+                const whatsappURL =
+                    `https://api.whatsapp.com/send?phone=${RESTAURANT_PHONE}&text=${encodeURIComponent(message)}`;
 
-    // Check if cart is empty
-    if (!items.length) {
-        alert('Cart is empty');
-        return;
-    }
+                window.open(whatsappURL, '_blank', 'noopener');
+            });
 
-    // Restaurant WhatsApp number
-    const restaurantPhone = '96103878053';
+            // ==========================================
+            // INITIALIZE
+            // ==========================================
 
-    // Build Dine In WhatsApp message
-    let msg = '🍽️ *NEW DINE-IN ORDER - Chocolate Touch*%0A';
+            //updateOrderButtonState();
+            loadMenuFromAPI();
 
-    msg += `─────────────────%0A`;
-
-    msg += `🪑 *ORDER TYPE:* DINE IN%0A`;
-
-    msg += `─────────────────%0A%0A`;
-
-    msg += `*YOUR ORDER:*%0A`;
-
-    // Add items
-    items.forEach(i => {
-        msg += `• ${i.quantity}x ${i.name} - 💰$ ${(i.price * i.quantity).toFixed(2)}%0A`;
-    });
-
-    // Calculate total
-    const total = items.reduce(
-        (a, i) => a + i.price * i.quantity,
-        0
-    );
-
-    msg += `%0A*TOTAL: $ ${total.toFixed(2)}*%0A`;
-
-    msg += `─────────────────%0A`;
-
-    msg += `📍 Customer is currently in the restaurant.%0A`;
-
-    msg += `Please prepare the order.`;
-
-    // Open WhatsApp directly
-    window.open(
-        `https://api.whatsapp.com/send?phone=${restaurantPhone}&text=${msg}`,
-        '_blank'
-    );
-});
-
-            // Close modal if clicking outside
-            // Cancel modal
-cancelModalBtn.addEventListener('click', () => {
-
-    customerModal.style.display = 'none';
-
-    customerName.value = '';
-    customerPhone.value = '';
-    customerAddress.value = '';
-    wishTransactionId.value = '';
-
-    // Reset payment method
-    document.querySelector(
-        'input[name="paymentMethod"][value="Cash on Delivery"]'
-    ).checked = true;
-
-    wishMoneyBox.classList.remove('show');
-});
-
-            loadFromSheet();
-            updateOrderButtonState();
         })();
+
+        // ==========================================
+        // HAMBURGER MENU
+        // ==========================================
+
         function toggleMenu() {
-    const menu = document.getElementById('navMenu');
+            const menu = document.getElementById('navMenu');
 
-    if (menu.style.display === 'flex') {
-        menu.style.display = 'none';
-    } else {
-        menu.style.display = 'flex';
-    }
-}
+            menu.style.display =
+                menu.style.display === 'flex' ? 'none' : 'flex';
+        }
 
-/* close menu when clicking outside */
-document.addEventListener('click', function(e) {
-    const menu = document.getElementById('navMenu');
-    const toggle = document.querySelector('.menu-toggle');
+        document.addEventListener('click', function (event) {
+            const menu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.menu-toggle');
 
-    if (!menu.contains(e.target) && !toggle.contains(e.target)) {
-        menu.style.display = 'none';
-    }
-});
+            if (
+                menu &&
+                toggle &&
+                !menu.contains(event.target) &&
+                !toggle.contains(event.target)
+            ) {
+                menu.style.display = 'none';
+            }
+        });
     </script>
-    <!-- Replace SHEET_CSV_URL with your published Google Sheet CSV link.
-         Sheet columns: Categorie, Item Name, Description, Price, Available, Image URL -->
 </body>
 </html>
